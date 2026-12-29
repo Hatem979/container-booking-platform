@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: architecture/environments/dev
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.10.5
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive ../../
+
+      - name: Initialize without the backend
+        run: terraform init -backend=false
+
+      - name: Validate the configuration
+        run: terraform validate
+ 
+  security:
+    name: Security scan
+    runs-on: ubuntu-latest
+    steps:
+    - name: Check out the repository
+      uses: actions/checkout@v7
+
+    - name: Run Checkov
+      uses: bridgecrewio/checkov-action@v12
+      with:
+        directory: architecture
+        framework: terraform
+        soft_fail: true
+        
+  image:
+    name: Image build and scan
+    runs-on: ubuntu-latest
+    steps:
+    - name: Check out the repository
+      uses: actions/checkout@v7
+
+    - name: Build the image
+      run: docker build -t techbook:${{ github.sha }} .
+
+    - name: Smoke test the container
+      run: |
+        docker run -d --name techbook -p 8080:80 techbook:${{ github.sha }}
+        sleep 3
+        curl --fail http://localhost:8080
+        docker rm -f techbook
+
+    - name: Scan the image for vulnerabilities
+      run: |
+        docker run --rm \
+          -v /var/run/docker.sock:/var/run/docker.sock \
+          aquasec/trivy:0.77.0 image \
+          --severity HIGH,CRITICAL \
+          --ignore-unfixed \
+          --exit-code 0 \
+          techbook:${{ github.sha }}      
