@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechBook — Book Tech Courses</title>
+  <meta name="description" content="TechBook: book hands-on tech courses in seconds.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%232563eb'/><stop offset='1' stop-color='%237c3aed'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='url(%23g)'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>B</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">B</span>
+        <span class="brand-name">TechBook</span>
+      </div>
+      <span class="live-badge"><span class="live-dot"></span> Enrollment open</span>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <h1>Level up your tech skills,<br><span class="gradient-text">one course at a time.</span></h1>
+    <p>Hands-on courses in Linux, Windows Server, networking, security, and cloud. Pick a course, choose a session, and start learning.</p>
+    <div class="hero-stats">
+      <div><strong id="stat-total">0</strong><span>enrollments</span></div>
+      <div><strong>4</strong><span>courses</span></div>
+      <div><strong>7</strong><span>daily sessions</span></div>
+    </div>
+  </section>
+
+  <main class="container layout">
+    <section class="card glass" id="booking">
+      <div class="steps" aria-hidden="true">
+        <span class="step active" data-step="1">1 · Course</span>
+        <span class="step" data-step="2">2 · Session</span>
+        <span class="step" data-step="3">3 · Confirm</span>
+      </div>
+
+      <h2>Choose a course</h2>
+      <div class="service-grid" id="service-grid"></div>
+
+      <h2 class="section-title">Pick a session date &amp; time</h2>
+      <input type="date" id="date" class="date-input">
+      <div class="slot-grid" id="slot-grid"></div>
+
+      <h2 class="section-title">Your name</h2>
+      <input type="text" id="name" class="name-input" placeholder="e.g. Hatem Nasser" autocomplete="name">
+
+      <div class="summary" id="summary">Select a course and a session to see your summary.</div>
+
+      <button id="confirm-btn" class="btn-primary" disabled>Confirm Enrollment</button>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card glass" id="my-bookings">
+      <h2>My Enrollments</h2>
+      <p class="card-subtitle">Saved locally in this browser for this demo.</p>
+      <ul id="booking-list" class="booking-list"></ul>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">🗓️</div>
+        <p>No enrollments yet.<br>Your confirmed courses will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>TechBook demo · Served by Nginx in a Docker container on Amazon ECS Fargate</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

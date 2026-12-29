@@ -1,0 +1,10 @@
+.git
+.gitignore
+README.md
+*.md
+.terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+Dockerfile
+.dockerignore
