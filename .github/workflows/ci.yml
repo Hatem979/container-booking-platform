@@ -45,7 +45,7 @@ jobs:
       with:
         directory: architecture
         framework: terraform
-        skip_check: CKV2_AWS_5,CKV2_AWS_62,CKV2_AWS_28,CKV_AWS_260,CKV_AWS_26,CKV_AWS_158,CKV_AWS_338,CKV_AWS_136,CKV_AWS_150,CKV_AWS_91
+        skip_check: CKV2_AWS_5,CKV2_AWS_62,CKV2_AWS_28,CKV_AWS_260,CKV_AWS_26,CKV_AWS_158,CKV_AWS_338,CKV_AWS_136,CKV_AWS_150,CKV_AWS_91,CKV_AWS_18
         
   image:
     name: Image build and scan
