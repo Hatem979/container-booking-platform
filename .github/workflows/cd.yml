@@ -40,14 +40,29 @@ jobs:
           aws ecr get-login-password --region "$AWS_REGION" \
             | docker login --username AWS --password-stdin \
               213104855877.dkr.ecr.$AWS_REGION.amazonaws.com
+           
+      - name: Check if the image already exists
+        id: image_check
+        run: |
+          if aws ecr describe-images \
+            --repository-name "$ECR_REPOSITORY" \
+            --image-ids imageTag=${{ github.sha }} \
+            --region "$AWS_REGION" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Image already exists, skipping build and push."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi        
 
       - name: Build the image
+        if: steps.image_check.outputs.exists == 'false'
         run: |
           docker build \
             -t 213104855877.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPOSITORY:${{ github.sha }} \
             .
 
       - name: Scan the image before pushing
+        if: steps.image_check.outputs.exists == 'false'
         run: |
           docker run --rm \
             -v /var/run/docker.sock:/var/run/docker.sock \
@@ -58,6 +73,7 @@ jobs:
             213104855877.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPOSITORY:${{ github.sha }}
 
       - name: Push the image
+        if: steps.image_check.outputs.exists == 'false'
         run: |
           docker push \
             213104855877.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPOSITORY:${{ github.sha }}  
