@@ -8,6 +8,14 @@ resource "aws_vpc" "main_vpc" {
   })
 }
 
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.main_vpc.id
+
+  tags = merge(var.common_tags, {
+    Name = "${var.name_prefix}-default-sg-locked"
+  })
+}
+
 resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.main_vpc.id
 

@@ -86,6 +86,9 @@ resource "aws_ecs_service" "app_service" {
   }
 
   health_check_grace_period_seconds = 60
+  lifecycle {
+    ignore_changes = [desired_count]
+  }
 
   tags = merge(var.common_tags, {
     Name = "${var.name_prefix}-techbook"
