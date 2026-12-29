@@ -45,7 +45,7 @@ jobs:
       with:
         directory: architecture
         framework: terraform
-        soft_fail: true
+        skip_check: CKV2_AWS_5,CKV2_AWS_62,CKV_AWS_260,CKV_AWS_26,CKV_AWS_158,CKV_AWS_338,CKV_AWS_136,CKV_AWS_150,CKV_AWS_91
         
   image:
     name: Image build and scan
