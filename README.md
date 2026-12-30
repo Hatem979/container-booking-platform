@@ -91,6 +91,24 @@ CloudWatch with Container Insights, a four-widget dashboard (healthy/unhealthy t
 - ECS CPU > 80% and memory > 85%
 - Running tasks below the minimum, treating missing data as breaching — silence is a failure signal, not a pass
 
+
+## Evidence
+
+The platform running live, captured from the AWS Console and the public site:
+
+| Live site | ECS service |
+| --- | --- |
+| ![Live site](docs/screenshots/01-live-site.png) | ![ECS service healthy](docs/screenshots/02-ecs-service-healthy.png) |
+
+| CloudWatch dashboard | Alarms |
+| --- | --- |
+| ![CloudWatch dashboard](docs/screenshots/03-cloudwatch-dashboard.png) | ![Alarms OK](docs/screenshots/04-alarms-ok.png) |
+
+- The booking site serving traffic at `courses.hatem99.cv`, with a completed enrollment.
+- The ECS service with 2 running tasks, 0 pending, both targets healthy, and a successful deployment.
+- The CloudWatch dashboard showing requests, zero target 5xx errors, CPU/memory, and running vs desired tasks.
+- All six custom alarms in OK state with actions enabled.
+
 ## Repository layout
 
 ```text
